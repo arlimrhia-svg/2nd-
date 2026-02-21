@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Scrapbook</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(to bottom, #f4f4f9, #e8e8f0);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            perspective: 2000px;
+        }
+
+        .scrapbook {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+        }
+
+        .page {
+            position: absolute;
+            width: 400px;
+            height: 600px;
+            background: #fff url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlMGUwZTAiIHN0cm9rZS13aWR0aD0iMSIgcng9IjE1IiByeT0iMTUiLz48L3N2Zz4=') repeat;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            cursor: pointer;
+            transform-origin: left center;
+            backface-visibility: hidden;
+        }
+
+        .page.left {
+            left: 0;
+            transform: rotateY(0deg);
+            z-index: 10;
+        }
+
+        .page.right {
+            right: 0;
+            transform: rotateY(0deg);
+            z-index: 5;
+        }
+
+        .page.flipped {
+            transform: rotateY(-180deg);
+            z-index: 0;
+        }
+
+        .page-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cover {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .photo {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin: 20px 0;
+        }
+
+        .title {
+            font-size: 1.8em;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .text {
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .hearts {
+            font-size: 3em;
+            color: #ff69b4;
+        }
+
+        @media (max-width: 900px) {
+            .scrapbook {
+                width: 90vw;
+                height: 70vh;
+                max-width: 600px;
+            }
+            .page {
+                width: 45vw;
+                height: 70vh;
+            }
+        }
+
+        .tap-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #999;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="scrapbook" id="scrapbook">
+        <!-- Page 1: Cover (Front) -->
+        <div class="page left" data-page="1">
+            <div class="page-content cover">
+                <div>into this</div>
+                <div style="font-size: 0.6em; margin-top: 20px;">Tap to flip</div>
+            </div>
+        </div>
+
+        <!-- Page 2: Back of cover / First content -->
+        <div class="page right flipped" data-page="2">
+            <div class="page-content">
+                <img class="photo" src="https://drive.google.com/uc?id=YOUR_IMAGE_ID_1" alt="Photo 1" onload="this.style.opacity=1" style="opacity:0;">
+                <div class="hearts">💕</div>
+                <div class="title">Our Beginning</div>
+                <div class="text">January 2020 - Where it all started</div>
+            </div>
+        </div>
+
+        <!-- Page 3: Memories 1 -->
+        <div class="page left flipped" data-page="3">
+            <div class="page-content">
+                <img class="photo" src="https://drive.google.com/uc?id=YOUR_IMAGE_ID_2" alt="Photo 2">
+                <div class="title">First Date</div>
+                <div class="text">That smile that melted my heart</div>
+            </div>
+        </div>
+
+        <!-- Page 4: Memories 2 -->
+        <div class="page right flipped" data-page="4">
+            <div class="page-content">
+                <img class="photo" src="https://drive.google.com/uc?id=YOUR_IMAGE_ID_3" alt="Photo 3">
+                <div class="hearts">❤️</div>
+                <div class="title">Adventures Together</div>
+                <div class="text">Exploring the world hand in hand</div>
+            </div>
+        </div>
+
+        <!-- Page 5: Special Moments -->
+        <div class="page left flipped" data-page="5">
+            <div class="page-content">
+                <img class="photo" src="https://drive.google.com/uc?id=YOUR_IMAGE_ID_4" alt="Photo 4">
+                <div class="title">Milestones</div>
+                <div class="text">Every moment with you is a treasure</div>
+            </div>
+        </div>
+
+        <!-- Page 6: Love Notes -->
+        <div class="page right flipped" data-page="6">
+            <div class="page-content">
+                <img class="photo" src="https://drive.google.com/uc?id=YOUR_IMAGE_ID_5" alt="Photo 5">
+                <div class="hearts">💖💕</div>
+                <div class="title">Forever Moments</div>
+                <div class="text">Through every laugh and tear</div>
+            </div>
+        </div>
+
+        <!-- Page 7: Future Dreams -->
+        <div class="page left flipped" data-page="7">
+            <div class="page-content">
+                <img class="photo" src="https://drive.google.com/uc?id=YOUR_IMAGE_ID_6" alt="Photo 6">
+                <div class="title">Dreams Ahead</div>
+                <div class="text">Building our future together</div>
+            </div>
+        </div>
+
+        <!-- Page 8: Back Cover -->
+        <div class="page right flipped" data-page="8">
+            <div class="page-content cover" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                <div class="hearts" style="font-size: 4em;">💍✨</div>
+                <div style="font-size: 1.5em; margin-top: 20px;">Happy Anniversary</div>
+                <div style="font-size: 1em; opacity: 0.9;">Forever & Always</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tap-hint">👆 Tap the right page corner to flip</div>
+
+    <script>
+        const scrapbook = document.getElementById('scrapbook');
+        const pages = document.querySelectorAll('.page');
+        let currentPage = 1;
+
+        pages.forEach(page => {
+            page.addEventListener('click', function(e) {
+                if (this.classList.contains('right') && !this.classList.contains('flipped')) {
+                    flipPage();
+                }
+            });
+        });
+
+        function flipPage() {
+            if (currentPage >= 8) return; // Max 8 pages (cover + 7 flips)
+
+            const rightPage = document.querySelector('.page.right:not(.flipped)');
+            const nextLeftPage = document.querySelector(`.page.left[data-page="${currentPage + 2}"]`);
+
+            rightPage.classList.add('flipped');
+            if (nextLeftPage) {
+                nextLeftPage.classList.remove('flipped');
+            }
+
+            currentPage += 2;
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentPage < 8) {
+                flipPage();
+            }
+        });
+    </script>
+</body>
+          </html>
+
